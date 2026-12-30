@@ -1,12 +1,40 @@
-# Dev Team SDLC (`dev-team-sdlc`)
-
-End-to-end SDLC agent skill suite simulating a 9-role software engineering team plus an SDLC Orchestrator—from Product Requirements, System Architecture, UI/UX, and Technical Task Breakdown to Fullstack, AI Engineering, QA, DevOps, and Cybersecurity.
-
-Designed as a **cross-tool, bilingual-aware (English & Bahasa Indonesia), hybrid-stack** skill plugin for **Antigravity, OpenAI Codex, Claude Code, Cursor, Gemini CLI**, and web chat platforms (**ChatGPT Projects / Custom GPT / Claude.ai / Gemini Gems**).
+<div align="center">
+  <img src="./assets/logo.svg" alt="Dev Team SDLC Logo" width="84" height="84" />
+  <h1>Dev Team SDLC (<code>dev-team-sdlc</code>)</h1>
+  <p>
+    <strong>An end-to-end, cross-tool AI agent skill suite simulating a 9-role software engineering team + SDLC Orchestrator.</strong>
+  </p>
+  <p>
+    <a href="#included-skills-1-orchestrator--9-roles"><img src="https://img.shields.io/badge/Skills-10%20Modular%20Roles-38BDF8?style=flat-square" alt="10 Skills" /></a>
+    <a href="#cross-tool-compatibility"><img src="https://img.shields.io/badge/Standard-SKILL.md%20%2B%20AGENTS.md-818CF8?style=flat-square" alt="Agent Skills Standard" /></a>
+    <a href="#why-this-architecture-design-philosophy"><img src="https://img.shields.io/badge/Languages-English%20%26%20Bahasa%20Indonesia-34D399?style=flat-square" alt="Bilingual EN/ID" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-slate?style=flat-square" alt="MIT License" /></a>
+  </p>
+</div>
 
 ---
 
-## End-to-End Team Workflow
+## Overview
+
+**Dev Team SDLC** turns any modern AI coding agent into a structured, end-to-end engineering organization—taking projects from **Product Discovery (PRD)**, **System Architecture**, **UI/UX Specification**, and **Technical Task Breakdown** through **Fullstack & AI Engineering**, **QA Verification**, **Cybersecurity Auditing (OWASP + ISO 27001)**, and **CI/CD Delivery**.
+
+Built around the open `SKILL.md` + `AGENTS.md` agent customization standard, it works seamlessly across **Antigravity, OpenAI Codex, Claude Code, Cursor, Gemini CLI**, and web chat platforms (**ChatGPT Projects, Custom GPT, Claude.ai Projects, Gemini Gems**).
+
+---
+
+## Why This Architecture? (Design Philosophy)
+
+Most role-based AI prompts fall into the **"Persona Trap"** (*"Act as a Senior Architect..."*), leading to generic output, inconsistent formats, and lost context between sessions. `dev-team-sdlc` solves this with five deliberate engineering choices:
+
+1. **Contract-Driven Handoffs (`docs/sdlc/`)**: Every role reads and writes standardized Markdown artifacts inside the target project (`00-project-config.md` → `08-security-review.md`). Even if you switch chats, days, or AI tools, the next role picks up with zero context loss.
+2. **Progressive Disclosure**: Each `SKILL.md` stays concise and operational; templates and checklists live under `references/` and are loaded only when needed—preserving token context.
+3. **Shift-Left Security & DevOps**: `cybersecurity-engineer` and `devops-engineer` support both **Design Mode (`--phase design`)** during architecture review and **Audit/Release Mode** before deployment.
+4. **Scalable Rigor (`mvp` vs `prod`)**: Avoids over-engineering solo prototypes while unlocking full ADRs, STRIDE threat models, DDoS/malware resiliency, ISO/IEC 27001:2022 Annex A control mapping, reliability tests, and staged CI/CD for production builds.
+5. **Bilingual Mirroring & Hybrid Stack**: Instructions are written in crisp English with bilingual EN/ID triggers; outputs automatically mirror your prompt language (`id` or `en`). Tech stack resolution strictly prioritizes: *Existing Codebase → Explicit Prompt → Editable Personal Defaults* ([`references/default-stack.md`](./references/default-stack.md)).
+
+---
+
+## End-to-End SDLC Workflow
 
 ```mermaid
 flowchart LR
@@ -30,93 +58,142 @@ flowchart LR
 
 ## Included Skills (1 Orchestrator + 9 Roles)
 
-| Skill | Command Directive | Core Responsibility | Output Artifact |
+| Skill | Command Directive | Core Responsibility | Output Artifact (in target project) |
 | :--- | :--- | :--- | :--- |
-| `sdlc-orchestrator` | `sdlc init / status / next / review` | Coordinates phases, tracks gates, scales `mvp` vs `prod` rigor | `docs/sdlc/00-project-config.md` |
-| `product-manager` | `role:pm` | General requirements, personas, scope boundaries, testable acceptance criteria | `docs/sdlc/01-prd.md` |
-| `system-architect` | `role:architect` | System topology, tech stack & tools, data flow, ADRs | `docs/sdlc/02-architecture.md`, `adr/` |
-| `ui-ux-engineer` | `role:uiux` | User flows, wireframes, all 5 UI states, design tokens, WCAG 2.1 AA | `docs/sdlc/03-ui-ux-spec.md` |
-| `project-manager` | `role:projm` | Dependency-ordered technical task breakdown & role assignments | `docs/sdlc/04-tasks.md` |
-| `fullstack-engineer` | `role:fullstack` | Frontend, backend, DB schemas/migrations, APIs, unit tests | Source code |
-| `ai-engineer` | `role:ai` | MCP servers, AI agents, RAG pipelines, guardrails, automated evals | `docs/sdlc/05-ai-spec.md` + AI code |
-| `qa-engineer` | `role:qa` | Functional & reliability testing, automated test suites, bug triage | `docs/sdlc/06-qa-report.md` + tests |
-| `devops-engineer` | `role:devops` | Shift-Left infra design + Docker, CI/CD pipelines, deployment & rollback | `docs/sdlc/07-devops-release.md` + CI/CD |
-| `cybersecurity-engineer` | `role:security` | Threat modeling, OWASP/LLM audit, DDoS/malware resiliency, ISO 27001 Annex A mapping | `docs/sdlc/08-security-review.md` |
+| [`sdlc-orchestrator`](./skills/sdlc-orchestrator/SKILL.md) | `sdlc init / status / next / review` | Coordinates phases, checks gates, scales `mvp` vs `prod` rigor | `docs/sdlc/00-project-config.md` |
+| [`product-manager`](./skills/product-manager/SKILL.md) | `role:pm` | General requirements, personas, scope boundaries, testable acceptance criteria | `docs/sdlc/01-prd.md` |
+| [`system-architect`](./skills/system-architect/SKILL.md) | `role:architect` | System topology, tech stack & tools, data flow, ADRs | `docs/sdlc/02-architecture.md`, `adr/` |
+| [`ui-ux-engineer`](./skills/ui-ux-engineer/SKILL.md) | `role:uiux` | User flows, wireframes, all 5 UI states, design tokens, WCAG 2.1 AA | `docs/sdlc/03-ui-ux-spec.md` |
+| [`project-manager`](./skills/project-manager/SKILL.md) | `role:projm` | Dependency-ordered technical task specs & role assignments | `docs/sdlc/04-tasks.md` |
+| [`fullstack-engineer`](./skills/fullstack-engineer/SKILL.md) | `role:fullstack` | Frontend, backend, DB schemas/migrations, APIs, unit tests | Application source code |
+| [`ai-engineer`](./skills/ai-engineer/SKILL.md) | `role:ai` | MCP servers, AI agents, RAG pipelines, guardrails, automated evals | `docs/sdlc/05-ai-spec.md` + AI code |
+| [`qa-engineer`](./skills/qa-engineer/SKILL.md) | `role:qa` | Functional & reliability testing, automated test suites, bug triage | `docs/sdlc/06-qa-report.md` + tests |
+| [`devops-engineer`](./skills/devops-engineer/SKILL.md) | `role:devops` | Shift-Left infra design + Docker, CI/CD pipelines, deployment & rollback | `docs/sdlc/07-devops-release.md` + CI/CD |
+| [`cybersecurity-engineer`](./skills/cybersecurity-engineer/SKILL.md) | `role:security` | STRIDE threat modeling, OWASP/LLM audit, DDoS/malware resiliency, ISO 27001 Annex A mapping | `docs/sdlc/08-security-review.md` |
 
 ---
 
-## Key Features
+## Global vs. Per-Project Installation (How They Work Together)
 
-- **Bilingual Mirroring (EN & ID)**: Skills are authored in concise English for optimal LLM adherence with bilingual trigger keywords. Responses and project docs automatically mirror your prompt language (Indonesian or English), keeping standard engineering terms in English. Override anytime with `--lang id` or `--lang en`.
-- **Scalable Rigor (`mvp` vs `prod`)**: Lightweight and fast for personal MVPs; full ADRs, threat models, ISO 27001 Annex A mapping, reliability testing, and staged CI/CD for production systems.
-- **Hybrid Tech Stack**: Always respects an existing codebase or explicit user prompt first; falls back to your customizable personal defaults in [`references/default-stack.md`](./references/default-stack.md) for greenfield projects.
-- **Shared Cross-Session Memory**: Every role reads and writes standardized Markdown artifacts under `docs/sdlc/` inside your target project.
+You can install `dev-team-sdlc` **globally**, **per-project**, or **both at the same time**:
+
+| Aspect | Global Install *(Recommended for Personal Use)* | Per-Project Install *(Team Repos / Project Overrides)* |
+| :--- | :--- | :--- |
+| **Scope** | Installed once on your machine; automatically active in **every project**. | Installed inside a specific repository (`.agents/skills/` + `AGENTS.md`). |
+| **Where Artifacts Go** | Still saved inside each project's own `docs/sdlc/` folder (isolated per project). | Saved inside that project's `docs/sdlc/` folder. |
+| **Coexistence & Priority** | Acts as your default baseline across all workspaces. | **Higher precedence**: automatically overrides the global copy *only inside that project* (no conflict or duplication). |
+| **Chat Commands** | **100% identical** (`sdlc init`, `role:pm`, etc.). | **100% identical** (`sdlc init`, `role:pm`, etc.). |
+| **Link vs. Copy** | Default **Link/Junction** keeps all tools synced whenever you `git pull` this repo. | Use default **Link** for personal sync, or pass **`-Copy` / `--copy`** if you want to commit the skills to Git for teammates or customize rules specifically for that project. |
+
+> **Rule of Thumb**: Install **globally once** for all your personal projects. Only add a **per-project** install (with `-Copy` / `--copy`) when sharing a repo with teammates who don't have the global plugin, or when a specific project needs custom overrides.
 
 ---
 
-## Installation (Global or Per-Project)
+## Cross-Tool Compatibility
 
-Clone this repository once on your machine:
+| Platform | Support Type | Default Install Target |
+| :--- | :--- | :--- |
+| **Antigravity** | Native Plugin (`plugin.json` + `skills/` + `rules/AGENTS.md`) | `~/.gemini/config/plugins/dev-team-sdlc` |
+| **OpenAI Codex** | Native Skills + `AGENTS.md` | `~/.agents/skills/<skill>` |
+| **Claude Code** | Native Skills | `~/.claude/skills/<skill>` |
+| **Cursor** | Native Skills + `AGENTS.md` | `~/.cursor/skills/<skill>` |
+| **Any Repo (Cross-Tool / Gemini CLI)** | Workspace Skills + `AGENTS.md` | `<project>/.agents/skills/<skill>` |
+| **ChatGPT / Claude.ai / Gemini Gems** | Combined Knowledge Bundle | Exported `dist/dev-team-sdlc-web-bundle.md` |
+
+---
+
+## Installation
+
+### 1. Clone This Repository
 
 ```bash
 git clone https://github.com/satriowahyup/dev-team-sdlc.git
 cd dev-team-sdlc
 ```
 
-### Windows (PowerShell)
+### 2. Run the Installer
 
-The Windows installer uses Directory Junctions by default (no Administrator privilege required), so updating this repo with `git pull` immediately updates all installed tools. Add `-Copy` if you prefer standalone copies.
+#### Windows (PowerShell)
+
+Uses Windows Directory Junctions by default (no Administrator rights needed). Pass `-Copy` to copy standalone files instead of linking.
 
 ```powershell
-# Antigravity (global plugin — recommended)
+# Global: Antigravity plugin (recommended)
 .\scripts\install.ps1 -Target antigravity
 
-# OpenAI Codex (global ~/.agents/skills)
+# Global: OpenAI Codex / Claude Code / Cursor individually
 .\scripts\install.ps1 -Target codex
-
-# Claude Code (global ~/.claude/skills)
 .\scripts\install.ps1 -Target claude
-
-# Cursor (global ~/.cursor/skills)
 .\scripts\install.ps1 -Target cursor
 
-# Install across ALL supported global tools at once
+# Global: Install across ALL supported AI coding tools at once
 .\scripts\install.ps1 -Target all
 
-# Install per-project (into <project>/.agents/skills + AGENTS.md)
+# Per-Project: Link into a specific project repo
 .\scripts\install.ps1 -Target project -ProjectPath "D:\Projects\my-app"
+
+# Per-Project: Copy files (recommended if committing to Git for a team or customizing per project)
+.\scripts\install.ps1 -Target project -ProjectPath "D:\Projects\my-app" -Copy
 ```
 
-### macOS / Linux (Bash)
+#### macOS / Linux (Bash)
 
 ```bash
 chmod +x scripts/install.sh
 
+# Global install
 ./scripts/install.sh --target antigravity
 ./scripts/install.sh --target codex
 ./scripts/install.sh --target claude
 ./scripts/install.sh --target cursor
 ./scripts/install.sh --target all
+
+# Per-project install (add --copy to commit to Git or customize per project)
 ./scripts/install.sh --target project --project /path/to/my-app
+./scripts/install.sh --target project --project /path/to/my-app --copy
 ```
 
-### ChatGPT Projects / Custom GPT / Claude.ai / Gemini Gems
+#### ChatGPT Projects / Custom GPT / Claude.ai / Gemini Gems
 
-Generate a single combined knowledge file:
+Generate a single upload-ready Markdown bundle:
 
 ```powershell
 .\scripts\export-web-bundle.ps1
 ```
 
-Upload the generated `dist/dev-team-sdlc-web-bundle.md` into your **Project Files / Knowledge** and paste this into **Custom Instructions**:
+Upload the generated `dist/dev-team-sdlc-web-bundle.md` to your **Project Files / Knowledge** and paste this into **Custom Instructions**:
 
-> Follow the `dev-team-sdlc` operating protocol in the uploaded knowledge bundle. Respect the Bilingual Mirroring Rule (respond in my language) and route commands like `sdlc init`, `sdlc status`, `sdlc next`, `sdlc review`, and `role:<name>` to the corresponding skill procedure.
+> Follow the `dev-team-sdlc` operating protocol in the uploaded knowledge bundle. Respect the Bilingual Mirroring Rule (mirror my language; keep standard engineering terms in English) and route directives like `sdlc init`, `sdlc status`, `sdlc next`, `sdlc review`, and `role:<name>` to the matching skill procedure.
+
+---
+
+## Quick Start (60-Second Walkthrough)
+
+Open any empty or existing project folder in your AI coding tool and run:
+
+```text
+1. sdlc init smart-notes --mode mvp --lang id
+   -> Creates docs/sdlc/00-project-config.md and sets active roles & rigor mode.
+
+2. role:pm Saya ingin buat aplikasi catatan pribadi dengan pencarian AI (RAG) berbasis web.
+   -> Generates docs/sdlc/01-prd.md with testable Acceptance Criteria.
+
+3. sdlc next
+   -> Routes to System Architect + UI/UX Engineer (02-architecture.md & 03-ui-ux-spec.md).
+
+4. sdlc next
+   -> Routes to Project Manager (04-tasks.md) -> Fullstack & AI build -> QA & Security verify -> DevOps release.
+```
+
+You can either follow `sdlc next` step-by-step or jump directly to any specialist using `role:<name>` at any time.
 
 ---
 
 ## Command Cheat Sheet (Panduan Perintah)
 
-### Lifecycle Commands (Orchestrator)
+All commands work identically across **global** and **per-project** installations, and in both **English** and **Bahasa Indonesia**.
+
+### Lifecycle Commands (`sdlc-orchestrator`)
 
 | Command | Bahasa Indonesia Example | English Example |
 | :--- | :--- | :--- |
@@ -125,46 +202,63 @@ Upload the generated `dist/dev-team-sdlc-web-bundle.md` into your **Project File
 | `sdlc next` | `sdlc next — lanjut ke fase berikutnya` | `sdlc next — advance to the next phase gate` |
 | `sdlc review` | `sdlc review --roles architect,security,qa` | `sdlc review --roles architect,security,qa` |
 
-### Role Commands (Panggil Role Spesifik)
+### Direct Role Directives
 
-- **`role:pm`**
-  - ID: `role:pm Saya ingin membuat aplikasi AI pencatat keuangan pribadi via chat & web. Buatkan PRD lengkapnya.`
-  - EN: `role:pm Draft a PRD for a personal AI expense tracker supporting chat and web.`
-- **`role:architect`**
-  - ID: `role:architect Susun arsitektur sistem, diagram Mermaid, dan pilihan tech stack dari docs/sdlc/01-prd.md.`
-  - EN: `role:architect Design the system architecture, tech stack, and ADRs from docs/sdlc/01-prd.md.`
-- **`role:uiux`**
-  - ID: `role:uiux Buat user flow, wireframe, semua UI states, dan design tokens dari PRD.`
-  - EN: `role:uiux Create user flows, screen wireframes, UI states, and design tokens from the PRD.`
-- **`role:projm`**
-  - ID: `role:projm Pecah PRD, arsitektur, dan UI/UX menjadi daftar task teknis berurutan untuk semua role.`
-  - EN: `role:projm Break down the PRD, architecture, and UI/UX into dependency-ordered technical tasks.`
-- **`role:fullstack`**
-  - ID: `role:fullstack Kerjakan TASK-001 sampai TASK-003 (schema database, migration, dan core API).`
-  - EN: `role:fullstack Implement TASK-001 through TASK-003 including DB migrations and core APIs.`
-- **`role:ai`**
-  - ID: `role:ai Bangun MCP server dan pipeline RAG dengan guardrails serta evals sesuai TASK-005.`
-  - EN: `role:ai Build the MCP server and RAG pipeline with guardrails and automated evals per TASK-005.`
-- **`role:qa`**
-  - ID: `role:qa Buat test plan, tulis automated tests, jalankan uji fungsional & reliability, lalu buat QA report.`
-  - EN: `role:qa Create the test plan, add automated tests, run functional & reliability checks, and publish the QA report.`
-- **`role:security`**
-  - Design (Shift-Left): `role:security --phase design Lakukan threat modeling dan review arsitektur sebelum coding.`
-  - Audit (Post-Build): `role:security --phase audit Audit OWASP, mitigasi DDoS/malware, dan pemetaan kontrol ISO 27001.`
-- **`role:devops`**
-  - Design (Shift-Left): `role:devops --phase design Rancang strategi environment dan blueprint CI/CD.`
-  - Implementation: `role:devops Buat Dockerfile, GitHub Actions CI/CD, dan release/rollback runbook.`
+| Directive | Bahasa Indonesia Prompt Example | English Prompt Example |
+| :--- | :--- | :--- |
+| **`role:pm`** | `role:pm Buat PRD lengkap untuk aplikasi AI pencatat keuangan pribadi.` | `role:pm Draft a PRD for a personal AI expense tracker.` |
+| **`role:architect`** | `role:architect Susun arsitektur sistem, diagram Mermaid, dan tech stack dari PRD.` | `role:architect Design the system architecture, tech stack, and ADRs from the PRD.` |
+| **`role:uiux`** | `role:uiux Buat user flow, wireframe, semua UI states, dan design tokens.` | `role:uiux Create user flows, screen wireframes, UI states, and design tokens.` |
+| **`role:projm`** | `role:projm Pecah PRD, arsitektur, dan UI/UX menjadi task teknis berurutan.` | `role:projm Break down the PRD, architecture, and UI/UX into technical tasks.` |
+| **`role:fullstack`** | `role:fullstack Kerjakan TASK-001 sampai TASK-003 (DB schema, migration, core API).` | `role:fullstack Implement TASK-001 through TASK-003 (DB schema, migrations, APIs).` |
+| **`role:ai`** | `role:ai Bangun MCP server dan pipeline RAG lengkap dengan guardrails & evals.` | `role:ai Build the MCP server and RAG pipeline with guardrails and evals.` |
+| **`role:qa`** | `role:qa Buat test plan, tulis automated tests, uji fungsional & reliability.` | `role:qa Create the test plan, add automated tests, and publish the QA report.` |
+| **`role:security`** | `role:security --phase design Threat modeling arsitektur sebelum coding.`<br>`role:security --phase audit Audit OWASP, DDoS/malware, dan kontrol ISO 27001.` | `role:security --phase design Run STRIDE threat modeling on the architecture.`<br>`role:security --phase audit Audit OWASP, DDoS/malware, and ISO 27001 controls.` |
+| **`role:devops`** | `role:devops --phase design Rancang strategi environment & blueprint CI/CD.`<br>`role:devops Buat Dockerfile, GitHub Actions CI/CD, dan release runbook.` | `role:devops --phase design Design environment topology and CI/CD blueprint.`<br>`role:devops Implement Dockerfiles, GitHub Actions CI/CD, and rollback runbook.` |
 
 ---
 
-## Customization
+## Repository Structure
 
-- **Change your default tech stack**: Edit [`references/default-stack.md`](./references/default-stack.md).
-- **Adjust shared rules or artifact paths**: Edit [`rules/AGENTS.md`](./rules/AGENTS.md) and keep [`AGENTS.md`](./AGENTS.md) in sync.
-- **Customize a single role**: Edit `skills/<role-name>/SKILL.md` or its templates in `skills/<role-name>/references/`.
+```text
+dev-team-sdlc/
+├── plugin.json                        # Native Antigravity plugin manifest
+├── AGENTS.md                          # Cross-tool shared operating protocol
+├── rules/
+│   └── AGENTS.md                      # Plugin-scoped rules (synced with root AGENTS.md)
+├── references/
+│   └── default-stack.md               # Customizable personal default tech stack (Hybrid mode)
+├── assets/
+│   └── logo.svg                       # Plugin icon
+├── scripts/
+│   ├── install.ps1                    # Windows installer (global & per-project, Junction or Copy)
+│   ├── install.sh                     # macOS/Linux installer (global & per-project, Symlink or Copy)
+│   └── export-web-bundle.ps1          # Exporter for ChatGPT / Claude.ai / Gemini Gems
+└── skills/
+    ├── sdlc-orchestrator/             # SKILL.md + command protocol & config template
+    ├── product-manager/               # SKILL.md + PRD template
+    ├── system-architect/              # SKILL.md + Architecture & ADR templates
+    ├── ui-ux-engineer/                # SKILL.md + UI/UX spec template
+    ├── project-manager/               # SKILL.md + Technical tasks template
+    ├── fullstack-engineer/            # SKILL.md + Engineering checklist
+    ├── ai-engineer/                   # SKILL.md + AI spec & eval rubric
+    ├── qa-engineer/                   # SKILL.md + QA test plan & report template
+    ├── devops-engineer/               # SKILL.md + Deployment & rollback runbook template
+    └── cybersecurity-engineer/        # SKILL.md + Security review & ISO 27001/OWASP checklist
+```
 
 ---
 
-## License
+## Customization & Updating
 
-MIT — see [LICENSE](./LICENSE).
+- **Update your default tech stack**: Edit [`references/default-stack.md`](./references/default-stack.md).
+- **Adjust shared rules or artifact conventions**: Edit [`rules/AGENTS.md`](./rules/AGENTS.md) and keep [`AGENTS.md`](./AGENTS.md) in sync.
+- **Customize any specialist role**: Edit `skills/<role-name>/SKILL.md` or its templates under `skills/<role-name>/references/`.
+- **Pull latest updates**: If installed via default Link/Junction mode, simply run `git pull` inside your cloned `dev-team-sdlc` folder—every linked tool receives updates immediately.
+
+---
+
+## Author & License
+
+Created and maintained by **[satriowahyup](https://github.com/satriowahyup)**.
+Licensed under the **MIT License** — see [LICENSE](./LICENSE).
