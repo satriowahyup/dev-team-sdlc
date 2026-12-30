@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Compute the next Semantic Version from git tags and Conventional Commits."""
+"""Compute the next Semantic Version from git tags and Conventional Commits.
+
+Auto-release rules (when --bump auto):
+- BREAKING CHANGE: or `<type>!:` -> major bump
+- `feat:` / `feat(scope):`       -> minor bump
+- `fix:`, `refactor:`, `perf:`   -> patch bump
+- `docs:`, `chore:`, `ci:`, etc. -> skip release (no version bump)
+"""
 
 from __future__ import annotations
 
@@ -14,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SEMVER_TAG_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 BREAKING_RE = re.compile(r"BREAKING CHANGE:|^[a-z]+(\([^)]+\))?!:", re.MULTILINE)
 FEAT_RE = re.compile(r"^feat(\([^)]+\))?:", re.MULTILINE)
+PATCH_RE = re.compile(r"^(fix|refactor|perf)(\([^)]+\))?:", re.MULTILINE)
 
 
 def git(*args: str) -> str:
@@ -28,6 +36,18 @@ def write_outputs(values: dict[str, str]) -> None:
                 fh.write(f"{k}={v}\n")
     for k, v in values.items():
         print(f"{k}={v}")
+
+
+def determine_bump(commit_log: str, manual_bump: str) -> str | None:
+    if manual_bump in {"major", "minor", "patch"}:
+        return manual_bump
+    if BREAKING_RE.search(commit_log):
+        return "major"
+    if FEAT_RE.search(commit_log):
+        return "minor"
+    if PATCH_RE.search(commit_log):
+        return "patch"
+    return None
 
 
 def main() -> None:
@@ -71,16 +91,16 @@ def main() -> None:
         assert match is not None
         major, minor, patch = (int(match.group(1)), int(match.group(2)), int(match.group(3)))
 
-        if args.bump in {"major", "minor", "patch"}:
-            bump_reason = args.bump
-        else:
-            commit_log = git("log", f"{prev_tag}..HEAD", "--pretty=format:%s%n%b%n---END---")
-            if BREAKING_RE.search(commit_log):
-                bump_reason = "major"
-            elif FEAT_RE.search(commit_log):
-                bump_reason = "minor"
-            else:
-                bump_reason = "patch"
+        commit_log = git("log", f"{prev_tag}..HEAD", "--pretty=format:%s%n%b%n---END---")
+        bump_reason = determine_bump(commit_log, args.bump)
+
+        if bump_reason is None:
+            print(
+                f"No releasable commits (feat/fix/refactor/perf/BREAKING CHANGE) since {prev_tag}; "
+                "skipping release."
+            )
+            write_outputs({"should_release": "false"})
+            return
 
         if bump_reason == "major":
             major, minor, patch = major + 1, 0, 0

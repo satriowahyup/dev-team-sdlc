@@ -197,6 +197,42 @@ You can either follow `sdlc next` step-by-step or jump directly to any specialis
 
 ---
 
+## Using on Existing Projects (Brownfield)
+
+`dev-team-sdlc` works natively on **existing codebases** that were not originally built with this skill suite:
+
+- **Respects Your Current Stack First**: Per the Hybrid Tech Stack rule, existing codebases always take priority #1—agents adapt to your current language, framework, and conventions rather than forcing `default-stack.md`.
+- **No Need to Start from Phase 1**: Jump straight into any specialist role (`role:qa`, `role:security`, `role:devops`, `role:ai`, etc.) without writing a full PRD first.
+- **Zero Per-Repo Setup Needed**: If installed globally, just open any existing repository and run commands immediately.
+
+### Three Practical Brownfield Workflows
+
+1. **Targeted Audit or Upgrade (Single Role)**:
+   - `role:security --phase audit Audit this codebase for OWASP Top 10, secret leaks, and DDoS resiliency.`
+   - `role:qa Identify critical untested flows, add automated tests, and write a QA report.`
+   - `role:devops Add a hardened multi-stage Dockerfile and GitHub Actions CI/CD pipeline.`
+   - `role:ai Integrate an MCP server or RAG workflow into the existing backend.`
+2. **Multi-Role Codebase Health Check**:
+   - `sdlc review --roles architect,security,qa Review this existing codebase and prioritize technical debt, security gaps, and test coverage.`
+3. **Structured Mini-SDLC for a New Feature**:
+   - Run `sdlc init <project-name> --mode mvp` once (marks `Codebase Type: existing` without touching source code), then run `role:pm` → `role:architect` → `role:projm` → `role:fullstack` / `role:ai` scoped strictly to the new feature.
+
+> **Team Repo Tip**: Using `dev-team-sdlc` privately inside a shared/company repo and don't want to commit `docs/sdlc/`? Add `docs/sdlc/` to `.git/info/exclude` locally so it stays untracked without modifying the team's `.gitignore`.
+
+---
+
+## Worked Case Study (Example Output)
+
+See how the roles collaborate end-to-end with zero context loss in [`examples/ai-expense-tracker/`](./examples/ai-expense-tracker/README.md):
+
+- [`00-project-config.md`](./examples/ai-expense-tracker/docs/sdlc/00-project-config.md) — `sdlc-orchestrator` rigor mode (`mvp`) & role tracker
+- [`01-prd.md`](./examples/ai-expense-tracker/docs/sdlc/01-prd.md) — `product-manager` scope boundaries & testable `FR-01`–`FR-04`
+- [`02-architecture.md`](./examples/ai-expense-tracker/docs/sdlc/02-architecture.md) — `system-architect` Mermaid topology, sequence flow & inline ADRs
+- [`08-security-review.md`](./examples/ai-expense-tracker/docs/sdlc/08-security-review.md) — `cybersecurity-engineer` Shift-Left STRIDE threat model & ISO 27001 mapping
+- [`04-tasks.md`](./examples/ai-expense-tracker/docs/sdlc/04-tasks.md) — `project-manager` dependency-ordered backlog incorporating security mitigations
+
+---
+
 ## Command Cheat Sheet (Panduan Perintah)
 
 All commands work identically across **global** and **per-project** installations, and in both **English** and **Bahasa Indonesia**.
@@ -243,6 +279,8 @@ dev-team-sdlc/
 │   └── default-stack.md               # Customizable personal default tech stack (Hybrid mode)
 ├── assets/
 │   └── logo.svg                       # Plugin icon
+├── examples/
+│   └── ai-expense-tracker/            # End-to-end worked case study (PRD -> Arch -> Security -> Tasks)
 ├── scripts/
 │   ├── install.ps1                    # Windows installer (global & per-project, Junction or Copy)
 │   ├── install.sh                     # macOS/Linux installer (global & per-project, Symlink or Copy)
@@ -273,18 +311,23 @@ Every push to `main` automatically runs two GitHub Actions workflows:
 2. **Auto Release** ([`.github/workflows/auto-release.yml`](./.github/workflows/auto-release.yml)): Automatically tags and publishes a new GitHub Release with generated release notes and attaches `dev-team-sdlc-web-bundle.md` as a downloadable asset, using **Conventional Commits**:
    - `feat!:` or `BREAKING CHANGE:` → **Major** bump (`v2.0.0`)
    - `feat:` → **Minor** bump (`v1.1.0`)
-   - `fix:`, `docs:`, `chore:`, or other commits → **Patch** bump (`v1.0.1`)
-   - Include `[skip release]` in your commit message to push to `main` without publishing a new release.
-   - Syncs `plugin.json`'s `"version"` field automatically. You can also trigger a manual release (`patch` / `minor` / `major`) via **Actions → Auto Release → Run workflow**.
+   - `fix:`, `refactor:`, `perf:` → **Patch** bump (`v1.0.1`)
+   - `docs:`, `chore:`, `ci:`, `style:`, `test:` → **No automatic release** (keeps GitHub Releases clean and meaningful).
+   - Include `[skip release]` in any commit message to suppress a release, or trigger a manual release (`patch` / `minor` / `major`) anytime via **Actions → Auto Release → Run workflow**.
+   - Automatically syncs `plugin.json`'s `"version"` field (`chore(release): vX.Y.Z [skip ci]`). Run `git pull` before making new local edits after a release so your local branch stays in sync with the bot's version bump.
 
 ---
 
-## Customization & Updating
+## Customization, Updating & Uninstalling
 
 - **Update your default tech stack**: Edit [`references/default-stack.md`](./references/default-stack.md).
 - **Adjust shared rules or artifact conventions**: Edit [`rules/AGENTS.md`](./rules/AGENTS.md) and keep [`AGENTS.md`](./AGENTS.md) in sync.
 - **Customize any specialist role**: Edit `skills/<role-name>/SKILL.md` or its templates under `skills/<role-name>/references/`.
-- **Pull latest updates**: If installed via default Link/Junction mode, simply run `git pull` inside your cloned `dev-team-sdlc` folder—every linked tool receives updates immediately.
+- **Pull latest updates**: If installed via default Link/Junction mode, run `git pull` inside your cloned `dev-team-sdlc` folder—every linked tool receives updates immediately.
+- **Uninstall**:
+  - **Antigravity (Windows)**: `cmd /c rmdir "%USERPROFILE%\.gemini\config\plugins\dev-team-sdlc"` *(or delete the folder if installed with `-Copy`)*.
+  - **Antigravity (macOS / Linux)**: `rm -rf ~/.gemini/config/plugins/dev-team-sdlc`.
+  - **Codex / Claude Code / Cursor / Project**: Remove the linked/copied skill directories from `~/.agents/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, or `<project>/.agents/skills/`.
 
 ---
 

@@ -1,6 +1,10 @@
 # Generated web bundle exports (ChatGPT / Claude.ai / Gemini Gems)
 dist/
 
+# Python bytecode
+__pycache__/
+*.py[cod]
+
 # OS & editor files
 .DS_Store
 Thumbs.db
