@@ -8,6 +8,8 @@
     <a href="#included-skills-1-orchestrator--9-roles"><img src="https://img.shields.io/badge/Skills-10%20Modular%20Roles-38BDF8?style=flat-square" alt="10 Skills" /></a>
     <a href="#cross-tool-compatibility"><img src="https://img.shields.io/badge/Standard-SKILL.md%20%2B%20AGENTS.md-818CF8?style=flat-square" alt="Agent Skills Standard" /></a>
     <a href="#why-this-architecture-design-philosophy"><img src="https://img.shields.io/badge/Languages-English%20%26%20Bahasa%20Indonesia-34D399?style=flat-square" alt="Bilingual EN/ID" /></a>
+    <a href="https://github.com/satriowahyup/dev-team-sdlc/actions/workflows/validate.yml"><img src="https://github.com/satriowahyup/dev-team-sdlc/actions/workflows/validate.yml/badge.svg" alt="Validate Plugin" /></a>
+    <a href="https://github.com/satriowahyup/dev-team-sdlc/releases/latest"><img src="https://img.shields.io/github/v/release/satriowahyup/dev-team-sdlc?style=flat-square&color=F59E0B" alt="Latest Release" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-slate?style=flat-square" alt="MIT License" /></a>
   </p>
 </div>
@@ -155,10 +157,16 @@ chmod +x scripts/install.sh
 
 #### ChatGPT Projects / Custom GPT / Claude.ai / Gemini Gems
 
-Generate a single upload-ready Markdown bundle:
+Download the pre-built `dev-team-sdlc-web-bundle.md` directly from the **[Latest GitHub Release](https://github.com/satriowahyup/dev-team-sdlc/releases/latest)**, or generate it locally:
 
 ```powershell
+# Windows (PowerShell)
 .\scripts\export-web-bundle.ps1
+```
+
+```bash
+# macOS / Linux (Bash)
+./scripts/export-web-bundle.sh
 ```
 
 Upload the generated `dist/dev-team-sdlc-web-bundle.md` to your **Project Files / Knowledge** and paste this into **Custom Instructions**:
@@ -222,6 +230,11 @@ All commands work identically across **global** and **per-project** installation
 
 ```text
 dev-team-sdlc/
+├── .github/
+│   ├── release.yml                    # Categorized GitHub Release notes configuration
+│   └── workflows/
+│       ├── validate.yml               # CI validation for manifest, skills, links & scripts
+│       └── auto-release.yml           # Automatic SemVer tagging, plugin.json sync & GitHub Release
 ├── plugin.json                        # Native Antigravity plugin manifest
 ├── AGENTS.md                          # Cross-tool shared operating protocol
 ├── rules/
@@ -233,7 +246,10 @@ dev-team-sdlc/
 ├── scripts/
 │   ├── install.ps1                    # Windows installer (global & per-project, Junction or Copy)
 │   ├── install.sh                     # macOS/Linux installer (global & per-project, Symlink or Copy)
-│   └── export-web-bundle.ps1          # Exporter for ChatGPT / Claude.ai / Gemini Gems
+│   ├── export-web-bundle.ps1          # Windows exporter for ChatGPT / Claude.ai / Gemini Gems
+│   ├── export-web-bundle.sh           # macOS/Linux exporter (also used by Release CI)
+│   ├── validate.py                    # Cross-platform manifest, skill & link validator
+│   └── compute-next-version.py        # Conventional Commits SemVer calculator
 └── skills/
     ├── sdlc-orchestrator/             # SKILL.md + command protocol & config template
     ├── product-manager/               # SKILL.md + PRD template
@@ -246,6 +262,20 @@ dev-team-sdlc/
     ├── devops-engineer/               # SKILL.md + Deployment & rollback runbook template
     └── cybersecurity-engineer/        # SKILL.md + Security review & ISO 27001/OWASP checklist
 ```
+
+---
+
+## Automated CI & Releases
+
+Every push to `main` automatically runs two GitHub Actions workflows:
+
+1. **Validate Plugin** ([`.github/workflows/validate.yml`](./.github/workflows/validate.yml)): Validates `plugin.json`, all 10 `SKILL.md` frontmatters & relative links, `README.md` links, Bash syntax, and web bundle export.
+2. **Auto Release** ([`.github/workflows/auto-release.yml`](./.github/workflows/auto-release.yml)): Automatically tags and publishes a new GitHub Release with generated release notes and attaches `dev-team-sdlc-web-bundle.md` as a downloadable asset, using **Conventional Commits**:
+   - `feat!:` or `BREAKING CHANGE:` → **Major** bump (`v2.0.0`)
+   - `feat:` → **Minor** bump (`v1.1.0`)
+   - `fix:`, `docs:`, `chore:`, or other commits → **Patch** bump (`v1.0.1`)
+   - Include `[skip release]` in your commit message to push to `main` without publishing a new release.
+   - Syncs `plugin.json`'s `"version"` field automatically. You can also trigger a manual release (`patch` / `minor` / `major`) via **Actions → Auto Release → Run workflow**.
 
 ---
 

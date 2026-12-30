@@ -1,0 +1,36 @@
+name: Validate Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate manifest, skills & scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run plugin validator
+        run: python3 scripts/validate.py
+
+      - name: Check Bash script syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n scripts/export-web-bundle.sh
+
+      - name: Verify web bundle export
+        run: |
+          bash scripts/export-web-bundle.sh
+          test -s dist/dev-team-sdlc-web-bundle.md

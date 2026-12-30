@@ -1,0 +1,94 @@
+name: Auto Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Force SemVer bump type (auto uses Conventional Commits)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Bump version & publish GitHub Release
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.actor != 'github-actions[bot]' &&
+        !contains(github.event.head_commit.message, '[skip ci]') &&
+        !contains(github.event.head_commit.message, '[skip release]')
+      )
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate plugin before release
+        run: python3 scripts/validate.py
+
+      - name: Compute next Semantic Version and sync plugin.json
+        id: version
+        run: python3 scripts/compute-next-version.py --bump "${{ github.event.inputs.bump || 'auto' }}" --sync-manifest
+
+      - name: Commit synced plugin.json and push release tag
+        if: steps.version.outputs.should_release == 'true'
+        env:
+          NEXT_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if ! git diff --quiet plugin.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add plugin.json
+            git commit -m "chore(release): ${NEXT_TAG} [skip ci]"
+            git push origin HEAD:main
+          fi
+
+          git tag -a "${NEXT_TAG}" -m "Release ${NEXT_TAG}"
+          git push origin "${NEXT_TAG}"
+
+      - name: Build web bundle release asset
+        if: steps.version.outputs.should_release == 'true'
+        run: bash scripts/export-web-bundle.sh
+
+      - name: Publish GitHub Release
+        if: steps.version.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT_TAG: ${{ steps.version.outputs.tag }}
+          PREV_TAG: ${{ steps.version.outputs.prev_tag }}
+        run: |
+          if [[ -n "${PREV_TAG}" ]]; then
+            gh release create "${NEXT_TAG}" dist/dev-team-sdlc-web-bundle.md \
+              --title "${NEXT_TAG}" \
+              --generate-notes \
+              --notes-start-tag "${PREV_TAG}" \
+              --latest
+          else
+            gh release create "${NEXT_TAG}" dist/dev-team-sdlc-web-bundle.md \
+              --title "${NEXT_TAG} — Initial Release: End-to-End 9-Role SDLC Skill Suite" \
+              --generate-notes \
+              --latest
+          fi
