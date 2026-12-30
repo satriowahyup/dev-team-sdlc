@@ -1,0 +1,10 @@
+# Generated web bundle exports (ChatGPT / Claude.ai / Gemini Gems)
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

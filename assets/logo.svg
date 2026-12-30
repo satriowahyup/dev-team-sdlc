@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Dev Team SDLC Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="208" height="208" rx="44" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="8"/>
+  <circle cx="128" cy="128" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-dasharray="28 12" stroke-linecap="round"/>
+  <circle cx="128" cy="74" r="10" fill="#38BDF8"/>
+  <circle cx="175" cy="101" r="10" fill="#818CF8"/>
+  <circle cx="175" cy="155" r="10" fill="#34D399"/>
+  <circle cx="128" cy="182" r="10" fill="#38BDF8"/>
+  <circle cx="81" cy="155" r="10" fill="#818CF8"/>
+  <circle cx="81" cy="101" r="10" fill="#34D399"/>
+  <path d="M114 114 L100 128 L114 142 M142 114 L156 128 L142 142 M132 108 L124 148" fill="none" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

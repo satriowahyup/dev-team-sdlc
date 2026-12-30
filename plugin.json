@@ -1,0 +1,21 @@
+{
+  "name": "dev-team-sdlc",
+  "displayName": "Dev Team SDLC",
+  "version": "1.0.0",
+  "description": "End-to-end SDLC agent skill suite simulating a 9-role engineering team—from Product Requirements, Architecture, UI/UX, and Task Breakdown to Fullstack, AI Engineering, QA, DevOps, and Cybersecurity.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "satriowahyup",
+    "url": "https://github.com/satriowahyup"
+  },
+  "homepage": "https://github.com/satriowahyup/dev-team-sdlc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/satriowahyup/dev-team-sdlc.git"
+  },
+  "suggestedPrompts": [
+    "sdlc init <project-name> --mode mvp — Start a new end-to-end project from discovery to delivery",
+    "role:pm — Draft a structured PRD with user stories and acceptance criteria for my feature idea",
+    "sdlc review --roles architect,security,qa — Run a cross-role architecture, security, and quality review"
+  ]
+}
